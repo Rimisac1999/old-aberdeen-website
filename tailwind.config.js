@@ -1,0 +1,76 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: [
+    './app/**/*.{js,ts,jsx,tsx,mdx}',
+    './components/**/*.{js,ts,jsx,tsx,mdx}',
+  ],
+  theme: {
+    extend: {
+      colors: {
+        'navy': {
+          50: '#f8f9fc',
+          100: '#f0f3f9',
+          200: '#dce4f0',
+          300: '#c7d5e7',
+          400: '#a8b8d8',
+          500: '#6b7fa6',
+          600: '#4a5a7d',
+          700: '#3a4563',
+          800: '#1E2761',
+          900: '#151b47',
+        },
+        'cream': {
+          50: '#fffef9',
+          100: '#fffdf3',
+          200: '#fff9e6',
+          300: '#fff6d4',
+          400: '#ffe6a8',
+          500: '#ffd580',
+          600: '#e6b84d',
+          700: '#cc9d33',
+          800: '#99761f',
+          900: '#664f14',
+        },
+        'stone': {
+          50: '#fafaf9',
+          100: '#f5f5f3',
+          200: '#e7e5e0',
+          300: '#d3cfc7',
+          400: '#a39f95',
+          500: '#78746a',
+          600: '#605c52',
+          700: '#504c42',
+          800: '#3f3b31',
+          900: '#2f2b21',
+        },
+      },
+      fontFamily: {
+        'serif': ['var(--font-playfair-display)', 'Georgia', 'serif'],
+        'body': ['var(--font-source-serif-pro)', 'Georgia', 'serif'],
+        'sans': ['var(--font-inter)', 'system-ui', 'sans-serif'],
+      },
+      fontSize: {
+        'xs': ['0.75rem', { lineHeight: '1rem' }],
+        'sm': ['0.875rem', { lineHeight: '1.25rem' }],
+        'base': ['1rem', { lineHeight: '1.5rem' }],
+        'lg': ['1.125rem', { lineHeight: '1.75rem' }],
+        'xl': ['1.25rem', { lineHeight: '1.75rem' }],
+        '2xl': ['1.5rem', { lineHeight: '2rem' }],
+        '3xl': ['1.875rem', { lineHeight: '2.25rem' }],
+        '4xl': ['2.25rem', { lineHeight: '2.5rem' }],
+        '5xl': ['3rem', { lineHeight: '1' }],
+        '6xl': ['3.75rem', { lineHeight: '1' }],
+      },
+      spacing: {
+        '18': '4.5rem',
+        '22': '5.5rem',
+        '26': '6.5rem',
+      },
+      backgroundImage: {
+        'gradient-navy': 'linear-gradient(135deg, rgba(30, 39, 97, 0.95) 0%, rgba(58, 69, 99, 0.95) 100%)',
+        'gradient-stone': 'linear-gradient(135deg, rgba(96, 92, 82, 0.9) 0%, rgba(79, 76, 66, 0.9) 100%)',
+      },
+    },
+  },
+  plugins: [],
+}

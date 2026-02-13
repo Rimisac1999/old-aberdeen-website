@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Source+Serif+Pro:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-playfair-display: 'Playfair Display', serif;
+  --font-source-serif-pro: 'Source Serif Pro', serif;
+  --font-inter: 'Inter', sans-serif;
+
+  /* Custom properties for colors */
+  --color-navy-800: #1E2761;
+  --color-navy-700: #3a4563;
+  --color-cream-500: #ffd580;
+  --color-cream-100: #fffdf3;
+  --color-stone-600: #605c52;
+  --color-stone-800: #3f3b31;
+}
+
+* {
+  @apply antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cream-100 text-stone-800;
+  font-family: var(--font-source-serif-pro);
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-playfair-display);
+  @apply font-semibold text-navy-800 leading-tight;
+}
+
+h1 {
+  @apply text-5xl md:text-6xl tracking-tight;
+}
+
+h2 {
+  @apply text-4xl md:text-5xl mt-12 mb-6;
+}
+
+h3 {
+  @apply text-2xl md:text-3xl mt-8 mb-4;
+}
+
+h4 {
+  @apply text-xl md:text-2xl mt-6 mb-3;
+}
+
+p {
+  @apply text-lg leading-relaxed mb-6;
+}
+
+a {
+  @apply text-navy-800 font-semibold underline decoration-cream-500 decoration-2 underline-offset-2 transition-all duration-200 hover:text-cream-600 hover:decoration-stone-600;
+}
+
+/* Pull quotes */
+.pull-quote {
+  @apply text-2xl md:text-3xl italic font-serif text-navy-800 border-l-4 border-cream-500 pl-6 py-4 my-8 bg-cream-50 px-6;
+}
+
+.pull-quote::before {
+  content: '"';
+  @apply text-4xl text-cream-500 mr-2 align-super;
+}
+
+/* Timeline callout */
+.timeline-item {
+  @apply bg-navy-50 border-l-4 border-cream-500 pl-6 py-4 my-6;
+}
+
+.timeline-item-date {
+  @apply font-semibold text-navy-800 text-sm tracking-widest uppercase;
+}
+
+.timeline-item-description {
+  @apply text-stone-700 mt-2;
+}
+
+/* Card styles */
+.heritage-card {
+  @apply bg-white border border-stone-200 rounded-lg p-8 shadow-sm hover:shadow-lg transition-shadow duration-300;
+}
+
+.heritage-card h3 {
+  @apply text-2xl mb-3 mt-0;
+}
+
+.heritage-card p {
+  @apply text-stone-700 mb-4;
+}
+
+.heritage-card a {
+  @apply inline-block mt-4 text-navy-800 font-semibold underline decoration-cream-500 decoration-2 underline-offset-2;
+}
+
+/* FAQ styles */
+.faq-item {
+  @apply border-b border-stone-200 py-6;
+}
+
+.faq-item:last-child {
+  @apply border-b-0;
+}
+
+.faq-question {
+  @apply text-lg font-semibold text-navy-800 cursor-pointer flex items-center justify-between py-4 hover:text-cream-600 transition-colors;
+}
+
+.faq-question::after {
+  content: '+';
+  @apply text-2xl font-light transition-transform duration-300;
+}
+
+.faq-item.active .faq-question::after {
+  content: '−';
+}
+
+.faq-answer {
+  @apply text-stone-700 leading-relaxed max-h-0 overflow-hidden transition-all duration-300;
+}
+
+.faq-item.active .faq-answer {
+  @apply max-h-96;
+}
+
+/* Hero section */
+.hero-section {
+  @apply relative w-full h-96 md:h-[32rem] lg:h-screen flex items-center justify-center overflow-hidden;
+}
+
+.hero-overlay {
+  @apply absolute inset-0 bg-gradient-navy z-10;
+}
+
+.hero-content {
+  @apply relative z-20 text-center text-cream-100 px-6 max-w-4xl;
+}
+
+.hero-title {
+  @apply text-5xl md:text-6xl lg:text-7xl font-serif font-bold leading-tight mb-6;
+}
+
+.hero-subtitle {
+  @apply text-lg md:text-2xl font-body font-light opacity-90 leading-relaxed;
+}
+
+/* Navigation link */
+.nav-link {
+  @apply text-stone-800 hover:text-cream-600 font-serif transition-colors duration-200 uppercase text-sm tracking-widest;
+}
+
+.nav-link.active {
+  @apply text-cream-600 border-b-2 border-cream-500;
+}
+
+/* Footer */
+.footer-section {
+  @apply border-t border-stone-300 bg-navy-900 text-cream-100 py-16 mt-20;
+}
+
+.footer-heading {
+  @apply font-serif text-xl font-semibold text-cream-500 mb-4;
+}
+
+.footer-link {
+  @apply text-cream-100 hover:text-cream-500 transition-colors block py-2 text-sm;
+}
+
+/* Responsive utility */
+@media (max-width: 768px) {
+  h1 {
+    @apply text-4xl;
+  }
+
+  h2 {
+    @apply text-3xl mt-8 mb-4;
+  }
+
+  p {
+    @apply text-base;
+  }
+}
+
+/* Smooth transitions */
+a, button {
+  @apply transition-all duration-200 ease-in-out;
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    @apply hidden;
+  }
+}
